@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vertical Cartoon Short Maker</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Local 9:16 animation tool</p>
+        <h1>Cartoon Short Maker</h1>
+      </div>
+      <div class="top-actions">
+        <button id="previewBtn" class="primary-btn" type="button">Preview</button>
+        <button id="stopBtn" class="ghost-btn" type="button">Stop</button>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <aside class="panel controls-panel" aria-label="Scene controls">
+        <section>
+          <h2>Assets</h2>
+          <label class="upload-field">
+            <span>Background image</span>
+            <input id="backgroundInput" type="file" accept="image/*">
+          </label>
+          <label class="upload-field">
+            <span>Cartoon character PNGs</span>
+            <input id="characterInput" type="file" accept="image/png,image/*" multiple>
+          </label>
+          <label class="upload-field">
+            <span>Music or audio</span>
+            <input id="audioInput" type="file" accept="audio/*">
+          </label>
+          <audio id="audioPlayer" controls></audio>
+        </section>
+
+        <section>
+          <h2>Selected Character</h2>
+          <select id="characterSelect" aria-label="Select character"></select>
+          <div class="control-grid">
+            <label>
+              X
+              <input id="xInput" type="number" step="1">
+            </label>
+            <label>
+              Y
+              <input id="yInput" type="number" step="1">
+            </label>
+            <label>
+              Scale
+              <input id="scaleInput" type="range" min="0.15" max="3" step="0.05" value="1">
+            </label>
+            <label>
+              Preset
+              <select id="presetSelect">
+                <option value="none">None</option>
+                <option value="bounce">Bounce</option>
+                <option value="clap">Clap / wiggle arms</option>
+                <option value="dance">Side-to-side dance</option>
+                <option value="blink">Blink effect</option>
+                <option value="mouth">Mouth open/close</option>
+              </select>
+            </label>
+          </div>
+          <button id="removeCharacterBtn" class="danger-btn" type="button">Remove Character</button>
+        </section>
+
+        <section>
+          <h2>Camera</h2>
+          <label class="check-row">
+            <input id="cameraZoomInput" type="checkbox">
+            <span>Slow camera zoom</span>
+          </label>
+        </section>
+      </aside>
+
+      <section class="stage-column" aria-label="Animation preview">
+        <div class="stage-toolbar">
+          <div>
+            <strong>1080 x 1920</strong>
+            <span>Drag characters to position them</span>
+          </div>
+          <div id="timeReadout">00:00.0</div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="sceneCanvas" width="1080" height="1920" aria-label="9 by 16 animation canvas"></canvas>
+        </div>
+      </section>
+
+      <aside class="panel timeline-panel" aria-label="Timeline and captions">
+        <section>
+          <h2>Lyric Captions</h2>
+          <div class="caption-form">
+            <label>
+              Start
+              <input id="captionStart" type="number" min="0" step="0.1" value="0">
+            </label>
+            <label>
+              End
+              <input id="captionEnd" type="number" min="0" step="0.1" value="3">
+            </label>
+            <label class="caption-text-field">
+              Caption
+              <input id="captionText" type="text" maxlength="90" placeholder="Twinkle, twinkle, little star">
+            </label>
+            <button id="addCaptionBtn" class="primary-btn" type="button">Add</button>
+          </div>
+          <div id="captionList" class="caption-list"></div>
+        </section>
+
+        <section>
+          <h2>Export Guide</h2>
+          <ol class="instructions">
+            <li>Upload only fictional, toy-like cartoon art. Avoid real child faces, school names, and real locations.</li>
+            <li>Press Preview and make the browser window tall enough to show the full vertical frame.</li>
+            <li>Use screen recording software set to a 9:16 region, or record the browser tab.</li>
+            <li>Export the recording as 1080x1920 MP4 for YouTube Shorts, Reels, or TikTok.</li>
+            <li>For the cleanest result, hide extra browser UI and record only the canvas area.</li>
+          </ol>
+        </section>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

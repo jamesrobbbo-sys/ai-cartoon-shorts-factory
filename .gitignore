@@ -1,0 +1,25 @@
+node_modules/
+.next/
+out/
+dist/
+build/
+
+.env
+.env*.local
+
+*.tsbuildinfo
+
+data/db.json
+
+# Exported videos and generated media
+exports/
+exported-videos/
+*.webm
+*.mp4
+*.mov
+*.m4v
+
+# Large generated assets unless intentionally added
+public/generated/
+public/exports/
+public/uploads/
